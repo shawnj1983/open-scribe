@@ -28,6 +28,7 @@ import {
 } from "@talk/ui/components/sidebar";
 import type { Folder as FolderRow } from "@/api/contract";
 import { createFolder } from "@/serverFunctions/folders";
+import { hubName, productName } from "@/brand";
 
 const navButtonClass =
   "relative text-sidebar-foreground/70 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground data-active:before:absolute data-active:before:inset-y-1 data-active:before:left-0 data-active:before:w-[3px] data-active:before:rounded-r-full data-active:before:bg-primary";
@@ -140,18 +141,18 @@ export function AppSidebar({
       <SidebarHeader className="gap-0 px-3 pb-1 pt-2">
         <a
           href={launcher}
-          aria-label="Back to Every App"
-          className="mb-1 inline-flex h-7 w-fit items-center gap-0.5 rounded-md pl-0.5 pr-2 text-sm text-sidebar-foreground/60 transition-colors hover:text-sidebar-foreground"
+          aria-label={`Back to ${hubName}`}
+          className="mb-1 inline-flex h-7 w-fit max-w-full items-center gap-0.5 rounded-md pl-0.5 pr-2 text-sm text-sidebar-foreground/60 transition-colors hover:text-sidebar-foreground"
         >
-          <ChevronLeft className="size-4" aria-hidden />
-          <span>Every App</span>
+          <ChevronLeft className="size-4 shrink-0" aria-hidden />
+          <span className="truncate">{hubName}</span>
         </a>
         <Link
           to="/"
           onClick={() => setOpenMobile(false)}
           className="truncate px-1 pb-2 text-base font-semibold text-sidebar-foreground"
         >
-          Scribe
+          {productName}
         </Link>
       </SidebarHeader>
 

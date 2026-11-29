@@ -36,7 +36,7 @@ function Body({ data }: { data: ComingUpData }) {
     return (
       <Message>
         Google Calendar isn't set up on this workspace. An admin adds Google to
-        the Every App Gateway.
+        the gateway.
       </Message>
     );
   }

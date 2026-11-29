@@ -12,6 +12,7 @@ import {
   useThemePreference,
 } from "@talk/ui/lib/theme";
 import appCss from "@/styles/app.css?url";
+import { productName } from "@/brand";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -20,6 +21,12 @@ export const Route = createRootRoute({
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       // Keep: the onboarding loop's verifier reads it on the deployed app's page.
       { name: "apple-mobile-web-app-capable", content: "yes" },
+      { name: "application-name", content: productName },
+      {
+        name: "description",
+        content:
+          "Alfred Scribe is AI meeting notes from Alfred Automations Hub. A meeting is transcribed and the notes stay private unless you share them.",
+      },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
