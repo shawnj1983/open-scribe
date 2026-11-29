@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Markdown } from "@/client/components/Markdown";
 import { Transcript } from "@/client/components/Transcript";
 import { getSharedMeeting } from "@/serverFunctions/meetings";
+import { pageTitle, productName } from "@/brand";
 
 // A public route (everyapp.config.ts): anyone with the link reads it. The
 // token is the whole check. The page never shows an email address; the
@@ -16,7 +17,11 @@ export const Route = createFileRoute("/s/$token")({
   },
   head: ({ loaderData }) => ({
     meta: [
-      { title: loaderData ? loaderData.shared.title : "Shared meeting" },
+      {
+        title: pageTitle(
+          loaderData ? loaderData.shared.title : "Shared meeting",
+        ),
+      },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),
@@ -45,6 +50,7 @@ function Shared() {
     <div className="h-full overflow-auto">
       <main className="mx-auto flex max-w-3xl flex-col gap-8 px-6 py-10">
         <header>
+          <p className="text-sm font-semibold tracking-tight">{productName}</p>
           <p className="text-sm text-muted-foreground">Shared meeting notes</p>
           <h1 className="text-3xl font-semibold tracking-tight">
             {shared.title}

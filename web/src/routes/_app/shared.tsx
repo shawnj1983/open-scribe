@@ -10,10 +10,11 @@ import {
   EmptyTitle,
 } from "@talk/ui/components/empty";
 import { listMeetings } from "@/serverFunctions/meetings";
+import { pageTitle } from "@/brand";
 
 export const Route = createFileRoute("/_app/shared")({
   loader: () => listMeetings({ data: { shared: true } }),
-  head: () => ({ meta: [{ title: "Shared with me · Scribe" }] }),
+  head: () => ({ meta: [{ title: pageTitle("Shared with me") }] }),
   component: Shared,
 });
 

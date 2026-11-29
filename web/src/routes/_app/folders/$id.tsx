@@ -45,6 +45,7 @@ import {
 } from "@/serverFunctions/folders";
 import { listMeetings } from "@/serverFunctions/meetings";
 import { listTemplates } from "@/serverFunctions/templates";
+import { pageTitle } from "@/brand";
 
 export const Route = createFileRoute("/_app/folders/$id")({
   loader: async ({ params }) => {
@@ -57,7 +58,7 @@ export const Route = createFileRoute("/_app/folders/$id")({
     return { folder, meetings, templates };
   },
   head: ({ loaderData }) => ({
-    meta: [{ title: `${loaderData?.folder.name ?? "Folder"} · Scribe` }],
+    meta: [{ title: pageTitle(loaderData?.folder.name ?? "Folder") }],
   }),
   component: FolderPage,
 });

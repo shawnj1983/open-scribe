@@ -12,6 +12,7 @@ import {
 } from "@talk/ui/components/empty";
 import { getComingUp } from "@/serverFunctions/home";
 import { listMeetings } from "@/serverFunctions/meetings";
+import { pageTitle } from "@/brand";
 
 export const Route = createFileRoute("/_app/")({
   loader: async () => {
@@ -21,7 +22,7 @@ export const Route = createFileRoute("/_app/")({
     ]);
     return { comingUp, meetings };
   },
-  head: () => ({ meta: [{ title: "Scribe" }] }),
+  head: () => ({ meta: [{ title: pageTitle() }] }),
   component: Home,
 });
 

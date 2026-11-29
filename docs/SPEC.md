@@ -1,5 +1,7 @@
 # OpenScribe spec (v1)
 
+> This fork ships the product as **Alfred Scribe** (Alfred Automations Hub). The text below is the upstream OpenScribe design. The app id remains `scribe`.
+
 A meeting recorder for Every App: a macOS desktop app records a meeting, transcribes it live, and a web app turns the transcript into notes that stay private unless you share them. The project is OpenScribe; the product is called Scribe.
 
 Kept from the old name, Talk: the Worker's name and what is named after it (the D1 database and the `every-talk--updates` bucket), the `talk.<base>` hostname, which keeps working beside `scribe.<base>` (the app id was `talk` until 2026-11; `previousIds` in `web/everyapp.config.ts`), and the `@talk/ui` package name. The desktop and helper sections below describe the Mac app as it was before it moved to every-app/every-app.
