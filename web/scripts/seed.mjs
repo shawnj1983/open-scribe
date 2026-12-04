@@ -522,6 +522,31 @@ Tom takes the Windows audio spike next sprint; the billing cleanup waits.
   folders: [oneOnOnes],
 });
 
+meeting({
+  title: "CrowdStrike: Falcon platform review",
+  templateId: "customer-call",
+  startsAt: at(1, 15),
+  minutes: 45,
+  visibility: "team",
+  attendees: [["Priya Shah", "priya@crowdstrike.com"]],
+  lines: [
+    "Priya, thanks for walking us through Falcon. Where does the platform sit for you this year?",
+    "them: CrowdStrike is the detection layer for the whole company. Falcon covers endpoint, identity, and the cloud workloads.",
+    "We're looking at how a note-taker sits next to that, not inside it.",
+    "them: Keep it out of the sensor path. The security team will ask about data retention before we pilot.",
+  ],
+  notes: `## About them
+Priya Shah, CrowdStrike (CRWD). Falcon is the detection layer across endpoint, identity, and cloud.
+
+## Needs and pain points
+- A pilot has to stay out of the sensor path.
+- Security will ask about data retention before anyone turns a recorder on.
+
+## Next steps
+- [ ] me: send a retention note before the pilot`,
+  folders: [customers],
+});
+
 const reset = [
   // Children first; folder filings and shares of seeded meetings go with them.
   "DELETE FROM meeting_folders WHERE meeting_id LIKE '5eed%' OR folder_id LIKE '5eed%';",

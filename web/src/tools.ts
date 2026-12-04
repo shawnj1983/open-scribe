@@ -3,6 +3,7 @@
 // MCP itself.
 import { ToolError, defineTools } from "@every-app/sdk/server";
 import { z } from "zod";
+import { marketContextForText } from "@/market/context";
 import * as folders from "@/server/folders";
 import * as meetings from "@/server/meetings";
 
@@ -30,6 +31,13 @@ export const tools = defineTools(
       handler: async (input, { user }) =>
         (await meetings.getMeeting(user, input.id)) ??
         raise("No meeting with that id"),
+    },
+    market_context: {
+      description:
+        "Public market cap for a company named in the query. CrowdStrike (CRWD) is the company this build knows. The quote is the last public snapshot shipped with the app, with the page it was read from. An unknown name returns no matches.",
+      risk: "read",
+      input: z.object({ q: z.string().trim().min(1).max(200) }).strict(),
+      handler: (input) => ({ matches: marketContextForText(input.q) }),
     },
     set_meeting_visibility: {
       description:

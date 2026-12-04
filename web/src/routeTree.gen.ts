@@ -19,6 +19,7 @@ import { Route as MacCalendarConnectedRouteImport } from './routes/mac.calendar-
 import { Route as STokenRouteImport } from './routes/s.$token'
 import { Route as AppFoldersIdRouteImport } from './routes/_app/folders/$id'
 import { Route as AppMeetingsIdRouteImport } from './routes/_app/meetings/$id'
+import { Route as ApiV1MarketRouteImport } from './routes/api/v1/market'
 import { Route as ApiV1MeRouteImport } from './routes/api/v1/me'
 import { Route as ApiV1SearchRouteImport } from './routes/api/v1/search'
 import { Route as ApiV1SettingsRouteImport } from './routes/api/v1/settings'
@@ -89,6 +90,11 @@ const AppMeetingsIdRoute = AppMeetingsIdRouteImport.update({
   id: '/meetings/$id',
   path: '/meetings/$id',
   getParentRoute: () => AppRoute,
+} as any)
+const ApiV1MarketRoute = ApiV1MarketRouteImport.update({
+  id: '/api/v1/market',
+  path: '/api/v1/market',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiV1MeRoute = ApiV1MeRouteImport.update({
   id: '/api/v1/me',
@@ -212,6 +218,7 @@ export interface FileRoutesByFullPath {
   '/s/$token': typeof STokenRoute
   '/folders/$id': typeof AppFoldersIdRoute
   '/meetings/$id': typeof AppMeetingsIdRoute
+  '/api/v1/market': typeof ApiV1MarketRoute
   '/api/v1/me': typeof ApiV1MeRoute
   '/api/v1/search': typeof ApiV1SearchRoute
   '/api/v1/settings': typeof ApiV1SettingsRoute
@@ -244,6 +251,7 @@ export interface FileRoutesByTo {
   '/': typeof AppIndexRoute
   '/folders/$id': typeof AppFoldersIdRoute
   '/meetings/$id': typeof AppMeetingsIdRoute
+  '/api/v1/market': typeof ApiV1MarketRoute
   '/api/v1/me': typeof ApiV1MeRoute
   '/api/v1/search': typeof ApiV1SearchRoute
   '/api/v1/settings': typeof ApiV1SettingsRoute
@@ -278,6 +286,7 @@ export interface FileRoutesById {
   '/_app/': typeof AppIndexRoute
   '/_app/folders/$id': typeof AppFoldersIdRoute
   '/_app/meetings/$id': typeof AppMeetingsIdRoute
+  '/api/v1/market': typeof ApiV1MarketRoute
   '/api/v1/me': typeof ApiV1MeRoute
   '/api/v1/search': typeof ApiV1SearchRoute
   '/api/v1/settings': typeof ApiV1SettingsRoute
@@ -312,6 +321,7 @@ export interface FileRouteTypes {
     | '/s/$token'
     | '/folders/$id'
     | '/meetings/$id'
+    | '/api/v1/market'
     | '/api/v1/me'
     | '/api/v1/search'
     | '/api/v1/settings'
@@ -344,6 +354,7 @@ export interface FileRouteTypes {
     | '/'
     | '/folders/$id'
     | '/meetings/$id'
+    | '/api/v1/market'
     | '/api/v1/me'
     | '/api/v1/search'
     | '/api/v1/settings'
@@ -377,6 +388,7 @@ export interface FileRouteTypes {
     | '/_app/'
     | '/_app/folders/$id'
     | '/_app/meetings/$id'
+    | '/api/v1/market'
     | '/api/v1/me'
     | '/api/v1/search'
     | '/api/v1/settings'
@@ -405,6 +417,7 @@ export interface RootRouteChildren {
   HealthRoute: typeof HealthRoute
   MacCalendarConnectedRoute: typeof MacCalendarConnectedRoute
   STokenRoute: typeof STokenRoute
+  ApiV1MarketRoute: typeof ApiV1MarketRoute
   ApiV1MeRoute: typeof ApiV1MeRoute
   ApiV1SearchRoute: typeof ApiV1SearchRoute
   ApiV1SettingsRoute: typeof ApiV1SettingsRoute
@@ -499,6 +512,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/meetings/$id'
       preLoaderRoute: typeof AppMeetingsIdRouteImport
       parentRoute: typeof AppRoute
+    }
+    '/api/v1/market': {
+      id: '/api/v1/market'
+      path: '/api/v1/market'
+      fullPath: '/api/v1/market'
+      preLoaderRoute: typeof ApiV1MarketRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/v1/me': {
       id: '/api/v1/me'
@@ -675,6 +695,7 @@ const rootRouteChildren: RootRouteChildren = {
   HealthRoute: HealthRoute,
   MacCalendarConnectedRoute: MacCalendarConnectedRoute,
   STokenRoute: STokenRoute,
+  ApiV1MarketRoute: ApiV1MarketRoute,
   ApiV1MeRoute: ApiV1MeRoute,
   ApiV1SearchRoute: ApiV1SearchRoute,
   ApiV1SettingsRoute: ApiV1SettingsRoute,

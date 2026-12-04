@@ -1,5 +1,9 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import {
+  MarketContext,
+  marketContextForMeeting,
+} from "@/client/components/MarketContext";
 import { Markdown } from "@/client/components/Markdown";
 import { Transcript } from "@/client/components/Transcript";
 import { getSharedMeeting } from "@/serverFunctions/meetings";
@@ -52,6 +56,13 @@ function Shared() {
           <p className="text-sm text-muted-foreground">
             <When iso={shared.startsAt} />
           </p>
+          {marketContextForMeeting([shared.title, shared.notes?.markdown]).map(
+            (company) => (
+              <div key={company.symbol} className="mt-4">
+                <MarketContext company={company} />
+              </div>
+            ),
+          )}
         </header>
         <section className="text-[15px]">
           {shared.notes ? (

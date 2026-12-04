@@ -18,6 +18,10 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import {
+  MarketContext,
+  marketContextForMeeting,
+} from "@/client/components/MarketContext";
 import { Markdown } from "@/client/components/Markdown";
 import { ownerLabel } from "@/client/components/MeetingList";
 import { Page } from "@/client/components/Page";
@@ -197,6 +201,13 @@ function MeetingPage() {
           <FolderChip meeting={meeting} run={run} />
           <TemplateChip meeting={meeting} templates={templates} run={run} />
         </div>
+        {marketContextForMeeting([
+          meeting.title,
+          meeting.notes?.markdown,
+          ...meeting.attendees.map((attendee) => attendee.name),
+        ]).map((company) => (
+          <MarketContext key={company.symbol} company={company} />
+        ))}
       </div>
 
       <article className="text-[15px]">

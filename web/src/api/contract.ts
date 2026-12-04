@@ -492,6 +492,49 @@ export interface UpcomingResponse {
 }
 
 // ---------------------------------------------------------------------------
+// Market context
+
+/** GET /market?q=CrowdStrike. An unknown name is `matches: []`, not a 404. */
+export const marketQuery = z
+  .object({
+    q: z.string().trim().min(1).max(200),
+  })
+  .strict();
+
+/** One year on a public market-cap history page. */
+export interface MarketYear {
+  year: number;
+  marketCapUsd: number;
+  /** Percent vs the prior year. Null on the earliest year. */
+  changePercent: number | null;
+}
+
+/**
+ * A public quote for a company named in `q`. `quotedAt` is the exchange
+ * time. `quoteUrl` is the quote; `historyUrl` is the rank and year marks.
+ */
+export interface MarketMatch {
+  symbol: string;
+  name: string;
+  marketCapUsd: number;
+  priceUsd: number;
+  /** Fraction: -0.0159 is -1.59%. */
+  changeFraction: number;
+  currency: "USD";
+  /** ISO 8601. */
+  quotedAt: string;
+  quoteUrl: string;
+  /** Worldwide rank by market cap, when the history page states one. */
+  rank: number | null;
+  historyUrl: string;
+  history: MarketYear[];
+}
+
+export interface MarketResponse {
+  matches: MarketMatch[];
+}
+
+// ---------------------------------------------------------------------------
 // Input types
 
 export type CreateMeetingInput = z.input<typeof createMeetingInput>;
@@ -509,3 +552,4 @@ export type UpdateFolderInput = z.input<typeof updateFolderInput>;
 export type SaveTemplateInput = z.input<typeof saveTemplateInput>;
 export type UpdateTemplateInput = z.input<typeof updateTemplateInput>;
 export type UpdateSettingsInput = z.input<typeof updateSettingsInput>;
+export type MarketQuery = z.input<typeof marketQuery>;

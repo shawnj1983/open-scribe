@@ -31,6 +31,7 @@ describe("tools", () => {
       ["get_meeting", "read"],
       ["list_folders", "read"],
       ["list_meetings", "read"],
+      ["market_context", "read"],
       ["set_meeting_visibility", "write"],
     ]);
   });
@@ -44,5 +45,18 @@ describe("tools", () => {
     const text = answer.result.content.find((part) => part.type === "text");
     if (!text || text.type !== "text") throw new Error("no text content");
     expect(JSON.parse(String(text.text))).toMatchObject([{ id: mine.id }]);
+  });
+
+  it("returns the shipped CrowdStrike quote", async () => {
+    const answer = await callTool(
+      tools,
+      "market_context",
+      { q: "CRWD" },
+      { user: { id: "alice", orgId: "org" } },
+    );
+    if ("error" in answer) throw new Error(answer.error.message);
+    const text = answer.result.content.find((part) => part.type === "text");
+    if (!text || text.type !== "text") throw new Error("no text content");
+    expect(JSON.parse(String(text.text)).matches[0].symbol).toBe("CRWD");
   });
 });

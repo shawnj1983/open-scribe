@@ -108,6 +108,7 @@ const templatesIndex = await import("@/routes/api/v1/templates.index");
 const templateById = await import("@/routes/api/v1/templates.$id.index");
 const duplicate = await import("@/routes/api/v1/templates.$id.duplicate");
 const settingsRoute = await import("@/routes/api/v1/settings");
+const marketRoute = await import("@/routes/api/v1/market");
 
 beforeAll(async () => {
   const db = drizzle(createClient({ url: ":memory:" }), { schema });
@@ -736,5 +737,33 @@ describe("notes editing", () => {
       (await call(meetingById, "GET", "bob", { params: { id } })).body.meeting
         .notes,
     ).toMatchObject({ markdown: "## Notes\nWritten.", editedAt: null });
+  });
+});
+
+describe("market context", () => {
+  it("requires a signed-in member", async () => {
+    const res = await call(marketRoute, "GET", null, {
+      query: "?q=CrowdStrike",
+    });
+    expect(res.status).toBe(401);
+  });
+
+  it("returns the CrowdStrike quote, and nothing for a name it does not know", async () => {
+    const hit = await call(marketRoute, "GET", "alice", {
+      query: "?q=CrowdStrike%20renewal",
+    });
+    expect(hit.status).toBe(200);
+    expect(hit.body.matches).toHaveLength(1);
+    expect(hit.body.matches[0]).toMatchObject({
+      symbol: "CRWD",
+      marketCapUsd: 275_478_446_080,
+      rank: 54,
+    });
+
+    const miss = await call(marketRoute, "GET", "alice", {
+      query: "?q=Acme%20Corp",
+    });
+    expect(miss.status).toBe(200);
+    expect(miss.body.matches).toEqual([]);
   });
 });
