@@ -1,7 +1,7 @@
 # @talk/ui
 
-OpenScribe's shared UI. The package keeps its old name for now; renaming it
-means touching every import in `web/`.
+Alfred Scribe's shared UI. The package keeps the name `@talk/ui` on purpose;
+renaming it means touching every import in `web/`.
 
 The component library (shadcn on Base UI), `lib/theme.ts`, `lib/dates.ts` and
 the theme (`src/styles/app.css`) that `web/` uses: web imports

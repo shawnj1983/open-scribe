@@ -47,10 +47,11 @@ import {
   setDefaultTemplate,
   updateTemplate,
 } from "@/serverFunctions/templates";
+import { pageTitle } from "@/brand";
 
 export const Route = createFileRoute("/_app/templates")({
   loader: () => listTemplates(),
-  head: () => ({ meta: [{ title: "Templates · Scribe" }] }),
+  head: () => ({ meta: [{ title: pageTitle("Templates") }] }),
   component: Templates,
 });
 

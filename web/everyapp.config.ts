@@ -10,9 +10,9 @@ export default defineEveryApp({
   // hostname and signs out desktop apps that signed in on it.
   id: "scribe",
   previousIds: ["talk"],
-  name: "Scribe",
+  name: "Alfred Scribe",
   description:
-    "AI meeting notes: records meetings from your Mac, transcribes them live and writes the notes.",
+    "AI meeting notes from Alfred Automations Hub: records meetings from your Mac, transcribes them live and writes the notes.",
   // Launcher tile (public/everyapp-icon.svg), same icon set as the other
   // Every App apps. The launcher loads it as a signed-in member, so it needs
   // no publicAssets entry.
@@ -73,8 +73,8 @@ export default defineEveryApp({
     },
   },
   // A capability at the top level is required (the app stays closed until
-  // it's set up); in an optional feature it isn't. Scribe opens without
-  // Google; only the calendar reminders need it.
+  // it's set up); in an optional feature it isn't. Alfred Scribe opens
+  // without Google; only the calendar reminders need it.
   features: {
     calendar: {
       name: "Google Calendar",

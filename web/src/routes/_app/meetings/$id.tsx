@@ -73,6 +73,7 @@ import {
   updateMeeting,
 } from "@/serverFunctions/meetings";
 import { listTemplates } from "@/serverFunctions/templates";
+import { pageTitle } from "@/brand";
 
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -92,7 +93,7 @@ export const Route = createFileRoute("/_app/meetings/$id")({
     return { meeting, templates: templates.templates };
   },
   head: ({ loaderData }) => ({
-    meta: [{ title: `${loaderData?.meeting.title ?? "Meeting"} · Scribe` }],
+    meta: [{ title: pageTitle(loaderData?.meeting.title ?? "Meeting") }],
   }),
   component: MeetingPage,
   notFoundComponent: CantOpen,

@@ -2,12 +2,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { Button } from "@talk/ui/components/button";
 import { openMacAppLink } from "@/client/lib/mac-app-link";
+import { pageTitle, productName } from "@/brand";
 
 // Where the Gateway sends the browser after the Mac app's "Connect Google
 // Calendar" (the connectUrl /api/v1 hands out): back to the Mac app, which
 // reads the calendar again when its window comes up.
 export const Route = createFileRoute("/mac/calendar-connected")({
-  head: () => ({ meta: [{ title: "Google Calendar connected" }] }),
+  head: () => ({ meta: [{ title: pageTitle("Google Calendar connected") }] }),
   component: CalendarConnected,
 });
 
@@ -23,14 +24,15 @@ function CalendarConnected() {
           Google Calendar is connected
         </h1>
         <p className="mt-2 text-muted-foreground">
-          Your upcoming meetings are in EveryApp now. You can close this tab.
+          Your upcoming meetings are in {productName} now. You can close this
+          tab.
         </p>
         <Button
           className="mt-6"
           nativeButton={false}
           render={<a href={openMacAppLink} />}
         >
-          Open EveryApp
+          Open {productName}
         </Button>
       </div>
     </main>

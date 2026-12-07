@@ -7,6 +7,7 @@ import { Button } from "@talk/ui/components/button";
 import { ToggleGroup, ToggleGroupItem } from "@talk/ui/components/toggle-group";
 import { type ThemePreference, useThemePreference } from "@talk/ui/lib/theme";
 import { getAccount } from "@/serverFunctions/home";
+import { hubName, pageTitle } from "@/brand";
 import { listTemplates, setDefaultTemplate } from "@/serverFunctions/templates";
 
 export const Route = createFileRoute("/_app/settings")({
@@ -17,7 +18,7 @@ export const Route = createFileRoute("/_app/settings")({
     ]);
     return { account, templates };
   },
-  head: () => ({ meta: [{ title: "Settings · Scribe" }] }),
+  head: () => ({ meta: [{ title: pageTitle("Settings") }] }),
   component: Settings,
 });
 
@@ -62,7 +63,7 @@ function Settings() {
             Signed in as <strong>{account.user.email}</strong> in{" "}
             {account.user.orgName}.{" "}
             <a href={account.launcher} className="text-primary hover:underline">
-              Manage it in Every App
+              Manage it in {hubName}
             </a>
           </p>
         </Section>

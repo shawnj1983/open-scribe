@@ -1,5 +1,5 @@
 {
-  "name": "open-scribe",
+  "name": "alfred-scribe",
   "private": true,
   "packageManager": "pnpm@10.34.5",
   "scripts": {
