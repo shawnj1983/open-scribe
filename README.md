@@ -6,7 +6,7 @@ It is an early alpha.
 
 Alfred Scribe is a fork of [OpenScribe](https://github.com/every-app/open-scribe) by Every App, Inc., used under the [MIT License](LICENSE). The upstream copyright notice in `LICENSE` is unchanged.
 
-Contact: [alfredautomationhub.me@proton.me](mailto:alfredautomationhub.me@proton.me)
+Contact: [alfredaihub@proton.me](mailto:alfredaihub@proton.me)
 
 ## Install
 
